@@ -1,16 +1,43 @@
-# React + Vite
+# Stok Takip Uygulaması
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Bu projede bir depodaki ürünlerin stoklarını takip edebileceğimiz basit bir web uygulaması yaptım. Lojistik alanıyla ilgilendiğim için konuyu stok takibi olarak seçtim.
 
-Currently, two official plugins are available:
+Canlı site: https://stok-takip-ey7p.netlify.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Ekran görüntüsü](ekran-goruntusu.png)
 
-## React Compiler
+## Uygulamada neler yapılabiliyor?
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Yeni ürün eklenebiliyor (ürün adı, kategori, miktar ve minimum stok)
+- Ürünler tabloda listeleniyor ve isme göre aranabiliyor
+- Ürün bilgileri düzenlenebiliyor, + ve - butonlarıyla stok artırılıp azaltılabiliyor
+- Ürün silinebiliyor
+- Stoğu minimum seviyenin altına düşen ürünler "Kritik stok" olarak kırmızı görünüyor
+- Üstteki kartlarda toplam ürün çeşidi, toplam stok ve kritik stoktaki ürün sayısı yazıyor
 
-## Expanding the Oxlint configuration
+Veriler LocalStorage'da tutulduğu için sayfa yenilense de kaybolmuyor.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Kullandığım teknolojiler
+
+- React (Vite ile kurdum)
+- Bootstrap 5
+- LocalStorage
+- GitHub
+- Netlify
+
+## Nasıl çalıştırılır?
+
+Bilgisayarda Node.js kurulu olmalı. Sonra terminale şunları yazmak yeterli:
+
+```bash
+git clone https://github.com/sevvalsinemersoz/stok-takip.git
+cd stok-takip
+npm install
+npm run dev
+```
+
+Daha sonra tarayıcıda http://localhost:5173 adresine girilir.
+
+## Yapay zekayı nasıl kullandım?
+
+Projede yapay zeka asistanı olarak Claude'u kullandım. Önce proje fikrini ve uygulamada hangi bilgilerin tutulacağını onunla birlikte belirledim. React projesini kurarken ve terminal komutlarında takıldığım yerlerde ona sordum. Ürün ekleme, düzenleme, silme ve LocalStorage'a kaydetme kısımlarının kodunu onun yardımıyla yazdım. GitHub'a yüklerken aldığım yetki hatasını ve Netlify'da sitenin gizli görünmesi sorununu da çözmeme yardımcı oldu. Son olarak uygulamadaki tüm işlemleri kendim tek tek deneyerek kontrol ettim.
